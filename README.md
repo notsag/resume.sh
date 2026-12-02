@@ -77,7 +77,7 @@ in [`shared/themes.ts`](shared/themes.ts); the browser tests then check its cont
 
 ## Deployment
 
-The workflow deploys `master` to GitHub Pages once the checks pass. A monthly run rebuilds the
+The workflow deploys `main` to GitHub Pages once the checks pass. A monthly run rebuilds the
 site so the computed years of experience stay current.
 
 One-time setup:

@@ -1,11 +1,11 @@
-# Checks every push and pull request; deploys master to GitHub Pages (www.gaston.sh).
+# Checks every push and pull request; deploys main to GitHub Pages (www.gaston.sh).
 # The monthly run rebuilds the site so the computed "years of experience" stays current.
 # Actions are pinned to commit SHAs (Dependabot keeps them up to date).
 name: Build and deploy
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
   schedule:
     - cron: "0 6 1 * *"
@@ -40,13 +40,13 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
-      - if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: .output/public
 
   deploy:
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:

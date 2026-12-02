@@ -46,7 +46,7 @@ document every field. Your editor will flag a missing or misspelled one.
 | `README.md` | the title, the CI badge URL and the deployment notes |
 | `public/favicon.ico` | your own icon |
 | `public/og.png`, `docs/screenshot.png` | regenerate: `npm run generate && npm run images` |
-| `.github/workflows/deploy.yml` | only if your default branch is not `master`: `branches: [master]` and the two `refs/heads/master` |
+| `.github/workflows/deploy.yml` | only if your default branch is not `main`: `branches: [main]` and the two `refs/heads/main` |
 
 ### 4. Check everything
 
