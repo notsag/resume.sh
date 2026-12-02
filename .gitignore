@@ -1,0 +1,12 @@
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+.env
+*.log
+playwright-report/
+test-results/
+
+# committed here (imports AGENTS.md), even where a global gitignore excludes it
+!CLAUDE.md

@@ -1,0 +1,27 @@
+# Weekly dependency updates, grouped into one pull request per ecosystem so CI checks
+# them together. GitHub Actions stay pinned to commit SHAs; Dependabot bumps the SHA
+# and its version comment.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
+    ignore:
+      # stays on the version typescript-eslint and vue-tsc support (as in QuestMaster)
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # matches the browser build the e2e tests download
+      - dependency-name: "@playwright/test"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

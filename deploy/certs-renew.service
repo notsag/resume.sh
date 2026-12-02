@@ -1,5 +1,0 @@
-[Unit]
-Description=Certs renewal
-
-[Service]
-ExecStart=/usr/bin/certbot renew --post-hook "systemctl reload nginx"
