@@ -1,0 +1,50 @@
+{
+  "name": "resume.sh",
+  "private": true,
+  "type": "module",
+  "description": "One-file resume site: page, terminal (TUI), ATS-friendly PDF, JSON Resume and llms.txt",
+  "license": "MIT",
+  "author": "Maxime Gaston (https://www.gaston.sh)",
+  "homepage": "https://www.gaston.sh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/notsag/resume.sh.git"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "node e2e/serve.ts",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint --max-warnings 0 .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "images": "node scripts/images.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run generate && npm run test:e2e",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@fontsource/geist": "^5.3.0",
+    "@fontsource/geist-mono": "^5.3.0",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

@@ -1,0 +1,73 @@
+/*
+ * Print / "pdf" button = a classic, single-column, ATS-friendly resume from the same HTML.
+ * Nothing terminal-looking survives: no ##, no monospace, no tags, stats or animations.
+ */
+@media print {
+  @page { size: A4; margin: 13mm 15mm; }
+  :root, [data-theme] {
+    --bg: #fff; --surface: #fff; --text: #111; --muted: #444; --border: #ccc;
+    --accent: #1f3a68; --link: #111;
+  }
+  html, body { background: #fff !important; }
+  body { font: 10pt/1.38 var(--sans); color: #111; }
+  header.nav, .cta, .mini, dialog, .no-print, .chev, .stats, footer, .badge, .kicker,
+  .timeline::before, .timeline::after, .timeline > li::before { display: none !important; }
+  .print-only { display: block; }
+  .pi { display: inline; }
+  .wrap { max-width: none; padding: 0; }
+  .js .reveal { opacity: 1 !important; transform: none !important; }
+
+  /* header block */
+  .hero { padding: 0 0 4pt; }
+  .hero .wrap { display: block; }
+  h1 { font: 700 21pt/1.1 var(--sans); letter-spacing: 0; margin: 0; background: none; color: #111; -webkit-text-fill-color: #111; }
+  .role { font-size: 11.5pt; color: #111; margin: 2pt 0 1pt; }
+  .contact { font-size: 9.5pt; color: #333; margin: 0 0 2pt; }
+  .pitch { font-size: 10pt; max-width: none; margin: 0; }
+  .pitch-list { margin: 2pt 0 0; padding-left: 13pt; list-style: disc; display: block; font-size: 10pt; color: #111; }
+  .pitch-list strong { font: 700 10pt var(--sans); color: #111; text-transform: none; margin: 0; }
+
+  /* section headings */
+  section { padding: 0; border: 0 !important; }
+  h2 {
+    display: block; font: 700 10pt var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--accent);
+    border-bottom: .8pt solid var(--accent); padding-bottom: 1.5pt; margin: 9pt 0 5pt; break-after: avoid;
+  }
+  h2::before, h2::after { content: none; display: none; }
+
+  /* positions: title with dates on the right, company · location, bullets, technologies */
+  .timeline { padding: 0; }
+  .timeline > li { display: block; position: relative; padding: 0 0 6pt; break-inside: avoid; }
+  .timeline > li > .when { position: absolute; top: 0; right: 0; font: 9.5pt/1.5 var(--sans); color: #333; padding: 0; white-space: nowrap; }
+  .what h3 { font-size: 10.5pt; font-weight: 700; padding-right: 110pt; }
+  .job-toggle { display: inline; }
+  .what .sub { font-size: 9.5pt; color: #333; margin: 0; }
+  .what .sub .co { color: #111; }
+  .js .details { display: block; }
+  .js .details > div { opacity: 1; overflow: visible; }
+  .details ul.hl { margin: 2pt 0 0; padding-left: 13pt; font-size: 9.8pt; color: #111; }
+  .details ul.hl li { padding: 0 0 .5pt; }
+  .details .tech { margin-top: 1.5pt; font-size: 9pt; color: #333; }
+  .details .tech .pi { font-weight: 600; }
+  .tags { display: inline; }
+  .tags li { display: inline; border: 0; padding: 0; background: none; font: inherit; color: inherit; }
+  .tags li:not(:last-child)::after { content: ", "; }
+
+  /* skills: "Category: a, b, c" lines */
+  .grid { display: block; }
+  .card { border: 0; padding: 0; margin: 0 0 2pt; background: none; transform: none !important; break-inside: avoid; }
+  .card::before { display: none; }
+  .card h3 { display: inline; font: 700 9.8pt var(--sans); color: #111; text-transform: none; margin: 0; }
+  .card h3::after { content: ": "; }
+  .card .tags { font-size: 9.8pt; }
+
+  /* education, languages, interests */
+  .two-col { display: block; }
+  .kvlist { display: block; }
+  .kvlist li { display: block; font-size: 9.8pt; padding: 0 0 1pt; }
+  .kvlist .k { font: 700 9.8pt var(--sans); color: #111; min-width: 0; padding: 0; }
+  .kvlist .k::after { content: ":"; }
+  .kvlist .v { color: #111; }
+
+  a { color: #111; text-decoration: none; }
+}

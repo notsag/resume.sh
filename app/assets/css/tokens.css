@@ -1,0 +1,54 @@
+/*
+ * Colour themes. `:root` is classic (the default); the others apply through
+ * [data-theme] on <html>, set before first paint by the boot script in nuxt.config.ts.
+ * Theme names and swatches: shared/themes.ts.
+ *
+ * Page:      --bg --surface --border --text --muted --accent --on-accent --link --ok --name
+ * Terminal:  --t-* (the mini terminal and the TUI)
+ * Contrast pairs used for text are WCAG AA (4.5:1) on --bg, --surface and --t-bg.
+ */
+:root, [data-theme="classic"] {
+  --bg: #fbfaf7; --surface: #ffffff; --border: #e3e0d8;
+  --text: #1c1c1c; --muted: #555555;
+  --accent: #1f3a68; --on-accent: #ffffff; --link: #1f5fa8; --ok: #2e7d32;
+  --name: linear-gradient(90deg, #1c1c1c, #1c1c1c);
+  /* the classic page opens a Solarized terminal */
+  --t-bg: #002b36; --t-bar: #073642; --t-line: #0f4b5a; --t-text: #93a1a1; --t-dim: #839496;
+  --t-bold: #eee8d5; --t-user: #e66a2e; --t-host: #4a9fe0; --t-ok: #859900; --t-err: #f0605d; --t-acc: #2aa198;
+  color-scheme: light;
+}
+[data-theme="solarized-dark"] {
+  /* base2 / base1: base0 (#839496) misses AA on base02 cards */
+  --bg: #002b36; --surface: #073642; --border: #0f4b5a;
+  --text: #eee8d5; --muted: #93a1a1;
+  --accent: #b58900; --on-accent: #002b36; --link: #4a9fe0; --ok: #859900;
+  --name: linear-gradient(90deg, #b58900, #e66a2e 50%, #d33682);
+  --t-bg: #00212b; --t-bar: #073642; --t-line: #0f4b5a; --t-text: #93a1a1; --t-dim: #839496;
+  --t-bold: #eee8d5; --t-user: #e66a2e; --t-host: #4a9fe0; --t-ok: #859900; --t-err: #f0605d; --t-acc: #2aa198;
+  color-scheme: dark;
+}
+[data-theme="solarized-light"] {
+  --bg: #fdf6e3; --surface: #fffbf0; --border: #e6dcc0;
+  --text: #073642; --muted: #586e75;
+  --accent: #8a6900; --on-accent: #ffffff; --link: #1f6fa8; --ok: #5f6e00;
+  --name: linear-gradient(90deg, #8a6900, #b03a10 50%, #a3245e);
+  --t-bg: #fdf6e3; --t-bar: #eee8d5; --t-line: #d9cfb2; --t-text: #073642; --t-dim: #586e75;
+  --t-bold: #002b36; --t-user: #b03a10; --t-host: #1f6fa8; --t-ok: #5f6e00; --t-err: #c0262a; --t-acc: #1d7a73;
+  color-scheme: light;
+}
+[data-theme="nord"] {
+  --bg: #2e3440; --surface: #3b4252; --border: #4c566a;
+  --text: #eceff4; --muted: #c5ccd8;
+  --accent: #88c0d0; --on-accent: #2e3440; --link: #a3c4e0; --ok: #a3be8c;
+  --name: linear-gradient(90deg, #88c0d0, #b48ead);
+  --t-bg: #242933; --t-bar: #2e3440; --t-line: #434c5e; --t-text: #d8dee9; --t-dim: #a5adbb;
+  --t-bold: #eceff4; --t-user: #d08770; --t-host: #88c0d0; --t-ok: #a3be8c; --t-err: #e5838a; --t-acc: #8fbcbb;
+  color-scheme: dark;
+}
+
+:root {
+  --glow: color-mix(in srgb, var(--accent) 16%, transparent);
+  --radius: 12px;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
